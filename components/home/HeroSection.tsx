@@ -13,16 +13,19 @@ export function HeroSection({ animeItems }: HeroSectionProps) {
     <section className="relative min-h-screen flex overflow-hidden bg-[#0a0a0a]">
       {/* Left: Hero content — fixed width, vertically centered */}
       <div className="relative z-10 flex flex-col justify-center px-10 md:px-16 lg:px-20 w-full md:w-[480px] lg:w-[520px] shrink-0 pt-20 pb-10">
-        {/* Logo */}
+        {/* Logo — links to /home */}
         <div className="mb-8">
-          <Image
-            src="/near.png"
-            alt="NearAnime"
-            width={260}
-            height={72}
-            priority
-            className="object-contain object-left"
-          />
+          <Link href="/home">
+            <Image
+              src="/near.png"
+              alt="NearAnime"
+              width={260}
+              height={72}
+              priority
+              style={{ width: "260px", height: "auto" }}
+              className="object-contain object-left"
+            />
+          </Link>
         </div>
 
         {/* Search */}
@@ -30,8 +33,9 @@ export function HeroSection({ animeItems }: HeroSectionProps) {
 
         {/* CTA buttons */}
         <div className="flex items-center gap-3 mt-8">
+          {/* Watch Anime — links to /home */}
           <Link
-            href="/browse"
+            href="/home"
             className="flex items-center gap-2 bg-[#f5c518] hover:bg-[#e6b800] text-black font-bold text-sm px-6 py-3 rounded-full transition-all duration-200 hover:shadow-[0_0_20px_rgba(245,197,24,0.4)] active:scale-95"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -61,7 +65,7 @@ export function HeroSection({ animeItems }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Right: Vertical carousel grid — fills the rest */}
+      {/* Right: Vertical carousel grid */}
       <div className="hidden md:block relative flex-1 overflow-hidden">
         {/* Blue atmospheric glow */}
         <div
@@ -71,7 +75,6 @@ export function HeroSection({ animeItems }: HeroSectionProps) {
               "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(59, 111, 212, 0.18) 0%, rgba(30, 58, 95, 0.10) 50%, transparent 100%)",
           }}
         />
-
         {/* Left fade */}
         <div className="absolute left-0 top-0 bottom-0 w-40 bg-gradient-to-r from-[#0a0a0a] to-transparent z-10 pointer-events-none" />
         {/* Top fade */}
